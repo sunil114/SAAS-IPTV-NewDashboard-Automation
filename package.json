@@ -9,5 +9,9 @@
   "keywords": [],
   "author": "Sunil Yadav",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "devDependencies": {
+    "cypress": "^16.3.0",
+    "cypress-mochawesome-reporter": "^5.0.0"
+  }
 }
