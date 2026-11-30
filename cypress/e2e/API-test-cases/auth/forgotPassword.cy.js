@@ -1,12 +1,15 @@
-const API_CONFIG = require('../../support/apiConfig');
+const API_CONFIG = require('../../../support/apiConfig');
 
-describe('Resend Email API', () => {
+describe('Forgot Password API', () => {
 
-    it('should resend email successfully', () => {
+    it('should submit forgot password request successfully', () => {
 
         cy.request({
             method: 'POST',
-            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/email/resend`,
+            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/password/forgot`,
+            headers: {
+                'Content-Type': 'multipart/form-data'
+            },
             form: true,
             body: {
                 username: 'sunil.ipu1@gmail.com'
@@ -15,7 +18,7 @@ describe('Resend Email API', () => {
         }).then((response) => {
 
             // Status code validation
-            expect(response.status).to.eq(201);
+            expect(response.status).to.eq(200);
 
             // Response body validation
             expect(response.body).to.exist;

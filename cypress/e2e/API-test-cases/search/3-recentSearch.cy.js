@@ -1,6 +1,6 @@
-const API_CONFIG = require('../../support/apiConfig');
+const API_CONFIG = require('../../../support/apiConfig');
 
-describe('Top Search API', () => {
+describe('Recent Search API', () => {
 
     let accessToken;
 
@@ -10,11 +10,11 @@ describe('Top Search API', () => {
         });
     });
 
-    it('should get top search data successfully', () => {
+    it('should get recent search data successfully', () => {
 
         cy.request({
             method: 'GET',
-            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/search/top`,
+            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/search/recent`,
             headers: {
                 Authorization: `Bearer ${accessToken}`
             }

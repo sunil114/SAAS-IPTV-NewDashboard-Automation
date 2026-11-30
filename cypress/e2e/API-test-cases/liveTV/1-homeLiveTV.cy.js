@@ -1,6 +1,6 @@
-const API_CONFIG = require('../../support/apiConfig');
+const API_CONFIG = require('../../../support/apiConfig');
 
-describe('Home API', () => {
+describe('Home Live TV API', () => {
 
     let accessToken;
 
@@ -10,13 +10,14 @@ describe('Home API', () => {
         });
     });
 
-
-    it('should get Home data successfully', () => {
-
+    it('should get Live TV home data successfully', () => {
 
         cy.request({
             method: 'GET',
             url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/home`,
+            qs: {
+                type: 'livetv'
+            },
             headers: {
                 app: API_CONFIG.appName,
                 Authorization: `Bearer ${accessToken}`
@@ -29,7 +30,7 @@ describe('Home API', () => {
             // Response body validation
             expect(response.body).to.exist;
 
-            // Optional: print response
+            // Print response
             cy.log(JSON.stringify(response.body));
 
         });

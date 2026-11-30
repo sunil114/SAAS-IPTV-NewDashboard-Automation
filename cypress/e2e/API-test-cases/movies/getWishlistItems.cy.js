@@ -1,6 +1,6 @@
-const API_CONFIG = require('../../support/apiConfig');
+const API_CONFIG = require('../../../support/apiConfig');
 
-describe('Delete Search API', () => {
+describe('Wishlist Items API', () => {
 
     let accessToken;
 
@@ -10,19 +10,14 @@ describe('Delete Search API', () => {
         });
     });
 
-    it('should delete recent search successfully', () => {
+    it('should get wishlist items successfully', () => {
 
         cy.request({
-            method: 'POST',
-            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/search/delete`,
+            method: 'GET',
+            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/wishlists/items`,
             headers: {
                 Authorization: `Bearer ${accessToken}`
-            },
-            form: true,
-            body: {
-                search: 'nepali'
-            },
-            failOnStatusCode: false
+            }
         }).then((response) => {
 
             // Status code validation

@@ -1,6 +1,6 @@
-const API_CONFIG = require('../../support/apiConfig');
+const API_CONFIG = require('../../../support/apiConfig');
 
-describe('Delete All Search API', () => {
+describe('Home Movie API', () => {
 
     let accessToken;
 
@@ -10,12 +10,16 @@ describe('Delete All Search API', () => {
         });
     });
 
-    it('should delete all search history successfully', () => {
+    it('should get Movie home data successfully', () => {
 
         cy.request({
-            method: 'POST',
-            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/search/delete-all`,
+            method: 'GET',
+            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/home`,
+            qs: {
+                type: 'movie'
+            },
             headers: {
+                app: API_CONFIG.appName,
                 Authorization: `Bearer ${accessToken}`
             }
         }).then((response) => {

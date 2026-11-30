@@ -1,6 +1,6 @@
-const API_CONFIG = require('../../support/apiConfig');
+const API_CONFIG = require('../../../support/apiConfig');
 
-describe('Search API', () => {
+describe('Delete All Search API', () => {
 
     let accessToken;
 
@@ -10,14 +10,11 @@ describe('Search API', () => {
         });
     });
 
-    it('should search content successfully', () => {
+    it('should delete all search history successfully', () => {
 
         cy.request({
-            method: 'GET',
-            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/search`,
-            qs: {
-                search: 'nepali'
-            },
+            method: 'POST',
+            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/search/delete-all`,
             headers: {
                 Authorization: `Bearer ${accessToken}`
             }

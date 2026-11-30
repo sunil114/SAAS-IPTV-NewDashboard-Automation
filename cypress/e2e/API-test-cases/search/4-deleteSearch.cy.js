@@ -1,18 +1,26 @@
-const API_CONFIG = require('../../support/apiConfig');
+const API_CONFIG = require('../../../support/apiConfig');
 
-describe('Forgot Password API', () => {
+describe('Delete Search API', () => {
 
-    it('should submit forgot password request successfully', () => {
+    let accessToken;
+
+    before(() => {
+        cy.login().then((token) => {
+            accessToken = token;
+        });
+    });
+
+    it('should delete recent search successfully', () => {
 
         cy.request({
             method: 'POST',
-            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/password/forgot`,
+            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/search/delete`,
             headers: {
-                'Content-Type': 'multipart/form-data'
+                Authorization: `Bearer ${accessToken}`
             },
             form: true,
             body: {
-                username: 'sunil.ipu1@gmail.com'
+                search: 'nepali'
             },
             failOnStatusCode: false
         }).then((response) => {

@@ -1,6 +1,6 @@
-const API_CONFIG = require('../../support/apiConfig');
+const API_CONFIG = require('../../../support/apiConfig');
 
-describe('Recent Search API', () => {
+describe('Add Wishlist API', () => {
 
     let accessToken;
 
@@ -10,11 +10,15 @@ describe('Recent Search API', () => {
         });
     });
 
-    it('should get recent search data successfully', () => {
+    it('should add a movie to wishlist successfully', () => {
 
         cy.request({
-            method: 'GET',
-            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/search/recent`,
+            method: 'POST',
+            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/wishlists`,
+            qs: {
+                type: 'movie',
+                product_id: 2658
+            },
             headers: {
                 Authorization: `Bearer ${accessToken}`
             }

@@ -1,6 +1,6 @@
-const API_CONFIG = require('../../support/apiConfig');
+const API_CONFIG = require('../../../support/apiConfig');
 
-describe('Wishlist Items API', () => {
+describe('User Profile API', () => {
 
     let accessToken;
 
@@ -10,11 +10,11 @@ describe('Wishlist Items API', () => {
         });
     });
 
-    it('should get wishlist items successfully', () => {
+    it('should get user profile successfully', () => {
 
         cy.request({
             method: 'GET',
-            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/wishlists/items`,
+            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/users/profile`,
             headers: {
                 Authorization: `Bearer ${accessToken}`
             }
