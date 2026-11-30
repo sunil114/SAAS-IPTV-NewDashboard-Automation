@@ -1,6 +1,6 @@
-const API_CONFIG = require('../../support/apiConfig');
+const API_CONFIG = require('../../../support/apiConfig');
 
-describe('User Profile API', () => {
+describe('Search API', () => {
 
     let accessToken;
 
@@ -10,11 +10,14 @@ describe('User Profile API', () => {
         });
     });
 
-    it('should get user profile successfully', () => {
+    it('should search content successfully', () => {
 
         cy.request({
             method: 'GET',
-            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/users/profile`,
+            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/search`,
+            qs: {
+                search: 'nepali'
+            },
             headers: {
                 Authorization: `Bearer ${accessToken}`
             }

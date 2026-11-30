@@ -13,7 +13,7 @@ cypress/reports/
 # Environment variables and secrets
 .env
 *.env
-cypress.env.json
+# Cypress environment variables
 
 # Operating system files
 .DS_Store

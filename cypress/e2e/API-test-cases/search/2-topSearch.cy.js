@@ -1,6 +1,6 @@
-const API_CONFIG = require('../../support/apiConfig');
+const API_CONFIG = require('../../../support/apiConfig');
 
-describe('Home Movie API', () => {
+describe('Top Search API', () => {
 
     let accessToken;
 
@@ -10,16 +10,12 @@ describe('Home Movie API', () => {
         });
     });
 
-    it('should get Movie home data successfully', () => {
+    it('should get top search data successfully', () => {
 
         cy.request({
             method: 'GET',
-            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/home`,
-            qs: {
-                type: 'movie'
-            },
+            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/search/top`,
             headers: {
-                app: API_CONFIG.appName,
                 Authorization: `Bearer ${accessToken}`
             }
         }).then((response) => {

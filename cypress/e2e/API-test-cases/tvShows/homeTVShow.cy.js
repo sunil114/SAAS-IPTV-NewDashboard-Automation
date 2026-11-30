@@ -1,6 +1,6 @@
-const API_CONFIG = require('../../support/apiConfig');
+const API_CONFIG = require('../../../support/apiConfig');
 
-describe('Add Wishlist API', () => {
+describe('Home TV Show API', () => {
 
     let accessToken;
 
@@ -10,16 +10,16 @@ describe('Add Wishlist API', () => {
         });
     });
 
-    it('should add a movie to wishlist successfully', () => {
+    it('should get TV Show home data successfully', () => {
 
         cy.request({
-            method: 'POST',
-            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/wishlists`,
+            method: 'GET',
+            url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/home`,
             qs: {
-                type: 'movie',
-                product_id: 2658
+                type: 'tvshow'
             },
             headers: {
+                app: API_CONFIG.appName,
                 Authorization: `Bearer ${accessToken}`
             }
         }).then((response) => {
