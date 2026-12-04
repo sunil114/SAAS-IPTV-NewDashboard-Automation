@@ -8,8 +8,12 @@ describe('Version Check API', () => {
             method: 'GET',
             url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/version/check`,
             qs: {
-                'package name': API_CONFIG.packageName,
-                'version code': API_CONFIG.versionCode
+                'package_name': API_CONFIG.packageName,
+                'version_code': API_CONFIG.versionCode
+            },
+            headers: {
+                app: API_CONFIG.appName,
+                'User-Agent': 'android'
             },
             failOnStatusCode: false
         }).then((response) => {

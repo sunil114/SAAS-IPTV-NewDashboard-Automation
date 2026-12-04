@@ -1,4 +1,4 @@
-const API_CONFIG = require('../../support/apiConfig');
+const API_CONFIG = require('../../../support/apiConfig');
 
 describe('Bills API', () => {
 
