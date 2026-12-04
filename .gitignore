@@ -18,3 +18,4 @@ cypress/reports/
 # Operating system files
 .DS_Store
 Thumbs.db
+reports/

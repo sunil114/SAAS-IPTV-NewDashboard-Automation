@@ -7,6 +7,10 @@ describe('Version Check API', () => {
         cy.request({
             method: 'GET',
             url: `/api/${API_CONFIG.appName}/${API_CONFIG.version}/version/check`,
+            headers: {
+                'User-Agent': 'android'
+
+            },
             qs: {
                 'package_name': API_CONFIG.packageName,
                 'version_code': API_CONFIG.versionCode
